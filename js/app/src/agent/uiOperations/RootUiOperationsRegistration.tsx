@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { useLocation, useNavigate } from "react-router";
 
 import {
   createCreateAnnotationConfigClientAction,
@@ -26,6 +27,7 @@ import {
   createPatchDatasetSplitClientAction,
   createSetDatasetExampleSplitsClientAction,
 } from "@phoenix/agent/tools/datasetSplits";
+import { createNavigationGoToClientAction } from "@phoenix/agent/tools/navigation";
 import { createPatchExperimentClientAction } from "@phoenix/agent/tools/patchExperiment";
 import { createAddSpansToDatasetClientAction } from "@phoenix/agent/tools/spansToDataset";
 import { useAgentStore } from "@phoenix/contexts/AgentContext";
@@ -63,6 +65,10 @@ import {
   experimentOperations,
   patchExperimentOperation,
 } from "./operations/experiment";
+import {
+  navigationGoToOperation,
+  navigationOperations,
+} from "./operations/navigation";
 import { batchSpanAnnotateOperation, spanOperations } from "./operations/spans";
 
 /** Every operation family registered at the root, for unmount cleanup. */
@@ -73,6 +79,7 @@ const rootUiOperations = [
   ...annotationConfigOperations,
   ...experimentOperations,
   ...spanOperations,
+  ...navigationOperations,
 ];
 
 /**
@@ -84,6 +91,15 @@ const rootUiOperations = [
  */
 export function RootUiOperationsRegistration() {
   const agentStore = useAgentStore();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  // The navigation handler outlives any one render: refs keep the registered
+  // closure stable while always reading the current router state.
+  const navigateRef = useRef(navigate);
+  navigateRef.current = navigate;
+  const pathRef = useRef(location.pathname);
+  pathRef.current = location.pathname;
 
   useEffect(() => {
     registerUiOperation({
@@ -175,6 +191,15 @@ export function RootUiOperationsRegistration() {
       agentStore,
       descriptor: batchSpanAnnotateOperation,
       handler: createBatchSpanAnnotateClientAction({ agentStore }),
+    });
+    registerUiOperation({
+      agentStore,
+      descriptor: navigationGoToOperation,
+      handler: createNavigationGoToClientAction({
+        agentStore,
+        navigate: (path) => navigateRef.current(path),
+        getCurrentPath: () => pathRef.current,
+      }),
     });
     return () => {
       for (const descriptor of rootUiOperations) {
