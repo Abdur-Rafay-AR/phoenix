@@ -1,5 +1,5 @@
 /**
- * @generated SignedSource<<f84e144dc3f6e39cc01b38a9a2423bed>>
+ * @generated SignedSource<<c6661a06ef57ebf69d0f72d354859e78>>
  * @lightSyntaxTransform
  */
 
@@ -87,7 +87,7 @@ export type SpansTable_spans$data = {
       };
     }>;
   };
-  readonly " $fragmentSpreads": FragmentRefs<"SpanColumnSelector_annotations" | "SpanColumnSelector_traceAnnotations">;
+  readonly " $fragmentSpreads": FragmentRefs<"ProjectAnnotationConfigsByNameFragment" | "SpanColumnSelector_annotations" | "SpanColumnSelector_traceAnnotations">;
   readonly " $fragmentType": "SpansTable_spans";
 };
 export type SpansTable_spans$key = {
@@ -204,11 +204,6 @@ return {
       "name": "first"
     },
     {
-      "defaultValue": null,
-      "kind": "LocalArgument",
-      "name": "projectEvaluatorId"
-    },
-    {
       "defaultValue": true,
       "kind": "LocalArgument",
       "name": "rootSpansOnly"
@@ -268,6 +263,11 @@ return {
     {
       "args": null,
       "kind": "FragmentSpread",
+      "name": "ProjectAnnotationConfigsByNameFragment"
+    },
+    {
+      "args": null,
+      "kind": "FragmentSpread",
       "name": "SpanColumnSelector_annotations"
     },
     {
@@ -282,11 +282,6 @@ return {
           "kind": "Variable",
           "name": "filterCondition",
           "variableName": "filterCondition"
-        },
-        {
-          "kind": "Variable",
-          "name": "projectEvaluatorId",
-          "variableName": "projectEvaluatorId"
         },
         {
           "kind": "Variable",
@@ -639,6 +634,6 @@ return {
 };
 })();
 
-(node as any).hash = "d5646398e8c1862afc348760cf56727b";
+(node as any).hash = "170311ad8e4ffb461895c59f263619ae";
 
 export default node;
