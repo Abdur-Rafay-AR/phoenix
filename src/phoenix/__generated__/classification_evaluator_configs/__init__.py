@@ -15,7 +15,14 @@ from ._faithfulness_classification_evaluator_config import (
 from ._hallucination_classification_evaluator_config import (
     HALLUCINATION_CLASSIFICATION_EVALUATOR_CONFIG,
 )
-from ._models import ClassificationEvaluatorConfig, PromptMessage
+from ._models import (
+    ClassificationEvaluatorConfig,
+    EvaluatorCategory,
+    EvaluatorInput,
+    EvaluatorKind,
+    EvaluatorScope,
+    PromptMessage,
+)
 from ._refusal_classification_evaluator_config import REFUSAL_CLASSIFICATION_EVALUATOR_CONFIG
 from ._tool_invocation_classification_evaluator_config import (
     TOOL_INVOCATION_CLASSIFICATION_EVALUATOR_CONFIG,
@@ -33,6 +40,10 @@ from ._user_friction_classification_evaluator_config import (
 
 __all__ = [
     "ClassificationEvaluatorConfig",
+    "EvaluatorCategory",
+    "EvaluatorInput",
+    "EvaluatorKind",
+    "EvaluatorScope",
     "PromptMessage",
     "CONCISENESS_CLASSIFICATION_EVALUATOR_CONFIG",
     "CORRECTNESS_CLASSIFICATION_EVALUATOR_CONFIG",
